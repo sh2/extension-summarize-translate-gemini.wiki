@@ -6,7 +6,6 @@ Welcome to the extension-summarize-translate-gemini wiki!
 
 To open a popup from the context menu in Firefox, set extensions.openPopupWithoutUserGesture.enabled to true in about:config.
 
-![image](https://github.com/user-attachments/assets/30adf54c-14f5-4636-9391-e56fbe04ff0c)
-
+![Firefox Preferences](https://github.com/user-attachments/assets/30adf54c-14f5-4636-9391-e56fbe04ff0c)
 
 This is being tracked as Firefox [Bug 1799344](https://bugzilla.mozilla.org/show_bug.cgi?id=1799344).
