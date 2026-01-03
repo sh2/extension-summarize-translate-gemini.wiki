@@ -10,7 +10,7 @@ To open a popup from the context menu in Firefox, set extensions.openPopupWithou
 
 This is being tracked as Firefox [Bug 1799344](https://bugzilla.mozilla.org/show_bug.cgi?id=1799344).
 
-### What is Auto-fallback?
+## What is Auto-fallback?
 
 The Gemini API Free Tier has strict [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits). The Auto-fallback feature automatically tries alternative models when the current model hits its rate limit (HTTP 429 error).
 
