@@ -25,7 +25,7 @@ When you select **"Gemini Flash with Gemma Fallback"** in the options, the exten
 
 Gemma models have more relaxed rate limits, so they serve as the final fallback option to ensure the extension remains functional even under heavy usage.
 
-### How do I set up an OpenAI-compatible Base URL?
+## How do I set up an OpenAI-compatible Base URL?
 
 Enter the API root URL in `Base URL`. In most cases, this is the URL ending in `.../v1`.
 Do not enter a specific endpoint such as `/chat/completions`, because the extension appends the endpoint path automatically.
