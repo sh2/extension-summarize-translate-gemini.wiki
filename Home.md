@@ -1,16 +1,16 @@
 Welcome to the extension-summarize-translate-gemini wiki!
 
-# FAQ
+## FAQ
 
-## Pop-up windows are not appearing from the context menus in Firefox
+### Pop-up windows are not appearing from the context menus in Firefox
 
-To open a popup from the context menu in Firefox, set extensions.openPopupWithoutUserGesture.enabled to true in about:config.
+To open a popup from the context menu in Firefox, set `extensions.openPopupWithoutUserGesture.enabled` to true in `about:config`.
 
-![Firefox Preferences](https://github.com/user-attachments/assets/30adf54c-14f5-4636-9391-e56fbe04ff0c)
+![Firefox Preferences](img/firefox_preferences.png)
 
 This issue was tracked as Firefox [Bug 1799344](https://bugzilla.mozilla.org/show_bug.cgi?id=1799344) and was fixed in Firefox 149.
 
-## What is Auto-fallback?
+### What is Auto-fallback?
 
 The Gemini API Free Tier has strict [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits). The Auto-fallback feature automatically tries alternative models when the current model hits its rate limit (HTTP 429 error).
 
@@ -25,7 +25,7 @@ When you select **"Gemini Flash with Gemma Fallback"** in the options, the exten
 
 Gemma models have more relaxed rate limits, so they serve as the final fallback option to ensure the extension remains functional even under heavy usage.
 
-## How do I set up an OpenAI-compatible Base URL?
+### How do I set up an OpenAI-compatible Base URL?
 
 Enter the API root URL in `Base URL`. In most cases, this is the URL ending in `.../v1`.
 Do not enter a specific endpoint such as `/chat/completions`, because the extension appends the endpoint path automatically.
@@ -35,12 +35,24 @@ Confirmed examples:
 | Service | Base URL |
 | --- | --- |
 | OpenAI | `https://api.openai.com/v1` |
+| Azure OpenAI | `https://YOUR-RESOURCE-NAME.openai.azure.com/openai/v1` |
 | OpenCode Go | `https://opencode.ai/zen/go/v1` |
+| Ollama | `http://YOUR-HOST:11434/v1` |
 
-After you enter a `Base URL` and click `Save`, the browser may ask you to grant this extension permission to access that API origin.
+After you enter a `Base URL` and click `Save`, the browser may ask you to grant the extension permission to access that API origin.
 This is expected. You enter a normal `Base URL` such as `https://api.openai.com/v1`, and the extension requests permission only for that API origin.
+
+<img width="447" height="211" alt="permission_request" src="https://github.com/user-attachments/assets/bd461ac6-74fb-47f6-a2c1-0c028efbd5c5" />
 
 If you import settings from a file or restore them from cloud sync, the `Base URL` may be filled in without showing the permission dialog.
 If that API origin has not yet been approved in your browser, click `Save` once to request permission.
 
 Even when the `Base URL` is correct, a service may still not work if its API is not fully OpenAI-compatible or if it blocks cross-origin requests from browser extensions.
+
+#### Note on Ollama
+
+Ollama binds to `127.0.0.1:11434` by default. If the server runs on a different host or port, set the `OLLAMA_HOST` environment variable (e.g. `OLLAMA_HOST="0.0.0.0:11434"`).
+
+Browser extensions have their own origin scheme (e.g. `chrome-extension://...`), so requests to Ollama are cross-origin even on the same machine. By default, Ollama only allows requests from `127.0.0.1` and `0.0.0.0`. Set `OLLAMA_ORIGINS` to include the extension origins (e.g. `OLLAMA_ORIGINS="chrome-extension://*,moz-extension://*"`).
+
+See the [Ollama FAQ](https://docs.ollama.com/faq) for more details.
