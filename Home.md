@@ -6,7 +6,7 @@ Welcome to the extension-summarize-translate-gemini wiki!
 
 To open a popup from the context menu in Firefox, set `extensions.openPopupWithoutUserGesture.enabled` to true in `about:config`.
 
-![Firefox Preferences](img/firefox_preferences.png)
+![Firefox Preferences](https://github.com/user-attachments/assets/30adf54c-14f5-4636-9391-e56fbe04ff0c)
 
 This issue was tracked as Firefox [Bug 1799344](https://bugzilla.mozilla.org/show_bug.cgi?id=1799344) and was fixed in Firefox 149.
 
@@ -42,7 +42,7 @@ Confirmed examples:
 After you enter a `Base URL` and click `Save`, the browser may ask you to grant the extension permission to access that API origin.
 This is expected. You enter a normal `Base URL` such as `https://api.openai.com/v1`, and the extension requests permission only for that API origin.
 
-<img width="447" height="211" alt="permission_request" src="https://github.com/user-attachments/assets/bd461ac6-74fb-47f6-a2c1-0c028efbd5c5" />
+![Permission request](https://github.com/user-attachments/assets/bd461ac6-74fb-47f6-a2c1-0c028efbd5c5)
 
 If you import settings from a file or restore them from cloud sync, the `Base URL` may be filled in without showing the permission dialog.
 If that API origin has not yet been approved in your browser, click `Save` once to request permission.
