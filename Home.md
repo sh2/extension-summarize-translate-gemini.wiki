@@ -6,21 +6,23 @@ Welcome to the extension-summarize-translate-gemini wiki!
 
 To open a popup from the context menu in Firefox, set `extensions.openPopupWithoutUserGesture.enabled` to true in `about:config`.
 
-![Firefox Preferences](https://github.com/user-attachments/assets/30adf54c-14f5-4636-9391-e56fbe04ff0c)
+![Firefox Preferences](img/firefox_preferences.png)
 
 This issue was tracked as Firefox [Bug 1799344](https://bugzilla.mozilla.org/show_bug.cgi?id=1799344) and was fixed in Firefox 149.
 
 ### What is Auto-fallback?
 
-The Gemini API Free Tier has strict [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits). The Auto-fallback feature automatically tries alternative models when the current model hits its rate limit (HTTP 429 error).
+The Gemini API Free Tier has strict [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), and the Gemini API occasionally returns HTTP 503 while a model is experiencing a temporary demand spike. The Auto-fallback feature automatically handles these responses without asking you to run the action again.
 
-When you select **"Gemini Flash with Gemma Fallback"** in the options, the extension will try models in this priority order:
+When you select **"Gemini Flash with Gemma Fallback"** in the options, the extension switches to the next model when the current model returns HTTP 429 (rate limit) or HTTP 503 (high demand). It tries models in this priority order:
 
-1. Gemini 3.5 Flash (Thinking Minimal)
-2. Gemini 3.1 Flash-Lite (Thinking Minimal)
+1. Gemini 3.8 Flash (Thinking Low)
+2. Gemini 3.5 Flash-Lite (Thinking Minimal)
 3. Gemma 4 31B (Thinking Minimal)
 
 Gemma models have more relaxed rate limits, so they serve as the final fallback option to ensure the extension remains functional even under heavy usage.
+
+If you select a single model instead, there is no other model to switch to, so the extension retries the same model twice on HTTP 503, waiting 5 seconds and then 10 seconds. If the retries fail, the error is reported as usual.
 
 ### How do I set up an OpenAI-compatible Base URL?
 
@@ -40,7 +42,7 @@ Confirmed examples:
 After you enter a `Base URL` and click `Save`, the browser may ask you to grant the extension permission to access that API origin.
 This is expected. You enter a normal `Base URL` such as `https://api.openai.com/v1`, and the extension requests permission only for that API origin.
 
-![Permission request](https://github.com/user-attachments/assets/bd461ac6-74fb-47f6-a2c1-0c028efbd5c5)
+![Permission request](img/permission_request.png)
 
 If you import settings from a file or restore them from cloud sync, the `Base URL` may be filled in without showing the permission dialog.
 If that API origin has not yet been approved in your browser, click `Save` once to request permission.
@@ -72,8 +74,8 @@ Support depends on the model.
 
 | Model | `reasoning_effort` | `thinking.type` | Notes |
 | --- | --- | --- | --- |
-| OpenAI GPT‑5.5 / 5.4 | Supported | Not supported — returns an error | — |
-| DeepSeek V4 Pro / Flash | Supported (except `none`) | Supported | If `thinking.type` is set to `disabled`, `reasoning_effort` must remain `Unspecified`. |
+| OpenAI GPT‑5.6 | Supported | Not supported — returns an error | — |
+| DeepSeek V4.1 Flash | Supported (except `none`) | Supported | If `thinking.type` is set to `disabled`, `reasoning_effort` must remain `Unspecified`. |
 
 If you choose an unsupported combination, the API may return an error. In that case, set the unsupported option back to `Unspecified` and save again.
 
@@ -83,5 +85,5 @@ Lightweight models with minimal reasoning give good quality for summarization an
 
 | Provider | Model ID | `reasoning_effort` | `thinking.type` |
 | --- | --- | --- | --- |
-| OpenAI | `gpt-5.4-nano` | `none` | Unspecified |
-| DeepSeek | `deepseek-v4-flash` | Unspecified | `disabled` |
+| OpenAI | `gpt-5.6-luna` | `none` | Unspecified |
+| DeepSeek | `deepseek-v4.1-flash` | Unspecified | `disabled` |
