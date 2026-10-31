@@ -2,14 +2,6 @@ Welcome to the extension-summarize-translate-gemini wiki!
 
 ## FAQ
 
-### Pop-up windows are not appearing from the context menus in Firefox
-
-To open a popup from the context menu in Firefox, set `extensions.openPopupWithoutUserGesture.enabled` to true in `about:config`.
-
-![Firefox Preferences](https://github.com/user-attachments/assets/30adf54c-14f5-4636-9391-e56fbe04ff0c)
-
-This issue was tracked as Firefox [Bug 1799344](https://bugzilla.mozilla.org/show_bug.cgi?id=1799344) and was fixed in Firefox 149.
-
 ### What is Auto-fallback?
 
 The Gemini API Free Tier has strict [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), and the Gemini API occasionally returns HTTP 503 while a model is experiencing a temporary demand spike. The Auto-fallback feature automatically handles these responses without asking you to run the action again.
@@ -63,7 +55,7 @@ When the API provider is set to OpenAI-compatible, the options page shows two ad
 
 | Setting | API parameter | Values |
 | --- | --- | --- |
-| Reasoning effort | `reasoning_effort` | `xhigh`, `high`, `medium`, `low`, `none` |
+| Reasoning effort | `reasoning_effort` | `max`, `xhigh`, `high`, `medium`, `low`, `minimal`, `none` |
 | Thinking type | `thinking.type` | `enabled`, `disabled` |
 
 `thinking.type` is sent as a nested object: `"thinking": { "type": "..." }`.
@@ -74,8 +66,8 @@ Support depends on the model.
 
 | Model | `reasoning_effort` | `thinking.type` | Notes |
 | --- | --- | --- | --- |
-| OpenAI GPT‑6 | Supported | Not supported — returns an error | — |
-| DeepSeek V4.1 Flash | Supported (except `none`) | Supported | If `thinking.type` is set to `disabled`, `reasoning_effort` must remain `Unspecified`. |
+| OpenAI GPT‑6 | Supported | Not supported — returns an error | Accepted: `low`, `medium`, `high`, `xhigh`, plus `none` except on GPT‑6 Astra and GPT‑6.1 Sol. |
+| DeepSeek V4.1 Flash | Supported | Supported | If `thinking.type` is set to `disabled`, thinking stays disabled even when `reasoning_effort` is also set. |
 
 If you choose an unsupported combination, the API may return an error. In that case, set the unsupported option back to `Unspecified` and save again.
 
@@ -86,4 +78,28 @@ Lightweight models with minimal reasoning give good quality for summarization an
 | Provider | Model ID | `reasoning_effort` | `thinking.type` |
 | --- | --- | --- | --- |
 | OpenAI | `gpt-6-luna` | `none` | Unspecified |
-| DeepSeek | `deepseek-v4.1-flash` | Unspecified | `disabled` |
+| DeepSeek | `deepseek-flash` | Unspecified | `disabled` |
+
+### How do I set the output language for Custom actions?
+
+Write `{{languageName}}` in a custom prompt. When the action runs, the placeholder is replaced with the language currently selected in the popup's **Language** menu, which defaults to your saved **Language for Summarization and Translation** setting.
+
+For example, the custom prompt `Explain the text and reply in {{languageName}}.` is sent as `Explain the text and reply in Japanese.` when Japanese is selected.
+
+- The placeholder is case-sensitive and must be written exactly as `{{languageName}}`. `{{LanguageName}}` and `{{ languageName }}` (with spaces) are left as they are.
+- Every occurrence is replaced.
+- Unknown placeholders such as `{{foo}}` are left as they are.
+- Escaping is not supported. To send `{{languageName}}` as literal text, use the full-width form `｛｛languageName｝｝` instead.
+- Only saved custom prompts are expanded. The page content, the selected text, and API responses are never modified.
+- If **User-specified language** is left empty, no language name is available, so `{{languageName}}` is sent unchanged.
+
+Custom prompts without the placeholder work exactly as before.
+
+### Why don't pop-up windows appear from the context menus in Firefox?
+
+To open a popup from the context menu in Firefox, set `extensions.openPopupWithoutUserGesture.enabled` to true in `about:config`.
+
+![Firefox Preferences](https://github.com/user-attachments/assets/30adf54c-14f5-4636-9391-e56fbe04ff0c)
+
+This issue was tracked as Firefox [Bug 1799344](https://bugzilla.mozilla.org/show_bug.cgi?id=1799344) and was fixed in Firefox 149.
+
