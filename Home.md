@@ -91,7 +91,7 @@ For example, the custom prompt `Explain the text and reply in {{languageName}}.`
 - Unknown placeholders such as `{{foo}}` are left as they are.
 - Escaping is not supported. To send `{{languageName}}` as literal text, use the full-width form `｛｛languageName｝｝` instead.
 - Only saved custom prompts are expanded. The page content, the selected text, and API responses are never modified.
-- If **User-specified language** is left empty, no language name is available, so `{{languageName}}` is sent unchanged.
+- If **User-specified language** is selected and left empty, no language name is available, so `{{languageName}}` is sent unchanged.
 
 Custom prompts without the placeholder work exactly as before.
 
