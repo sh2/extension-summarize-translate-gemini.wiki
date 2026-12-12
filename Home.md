@@ -6,7 +6,7 @@ Welcome to the extension-summarize-translate-gemini wiki!
 
 The Gemini API Free Tier has strict [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), and the Gemini API occasionally returns HTTP 503 while a model is experiencing a temporary demand spike. The Auto-fallback feature automatically handles these responses without asking you to run the action again.
 
-When you select **"Gemini Flash with Gemma Fallback"** in the options, the extension switches to the next model when the current model returns HTTP 429 (rate limit) or HTTP 503 (high demand). It tries models in this priority order:
+When you select **"Gemini 4 Hydrogen with Gemma Fallback"** in the options, the extension switches to the next model when the current model returns HTTP 429 (rate limit) or HTTP 503 (high demand). It tries models in this priority order:
 
 1. Gemini 4 Hydrogen (Thinking Low)
 2. Gemini 3.5 Flash-Lite (Thinking Minimal)
@@ -66,7 +66,7 @@ Support depends on the model.
 
 | Model | `reasoning_effort` | `thinking.type` | Notes |
 | --- | --- | --- | --- |
-| OpenAI GPT‑6 | Supported | Not supported — returns an error | Accepted: `low`, `medium`, `high`, `xhigh`, plus `none` except on GPT‑6 Astra and GPT‑6.1 Sol. |
+| OpenAI GPT‑6 | Supported | Not supported — returns an error | Accepted: `low`, `medium`, `high`, `xhigh`, `max`, plus `none` except on Astra and Sol models (e.g., GPT‑6.3 Astra, GPT‑6.2 Sol). |
 | DeepSeek V4.1 Flash | Supported | Supported | If `thinking.type` is set to `disabled`, thinking stays disabled even when `reasoning_effort` is also set. |
 
 If you choose an unsupported combination, the API may return an error. In that case, set the unsupported option back to `Unspecified` and save again.
