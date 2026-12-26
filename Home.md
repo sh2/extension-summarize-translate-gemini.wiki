@@ -6,9 +6,9 @@ Welcome to the extension-summarize-translate-gemini wiki!
 
 The Gemini API Free Tier has strict [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), and the Gemini API occasionally returns HTTP 503 while a model is experiencing a temporary demand spike. The Auto-fallback feature automatically handles these responses without asking you to run the action again.
 
-When you select **"Gemini 4 Hydrogen with Gemma Fallback"** in the options, the extension switches to the next model when the current model returns HTTP 429 (rate limit) or HTTP 503 (high demand). It tries models in this priority order:
+When you select **"Gemini Helium with Gemma Fallback"** in the options, the extension switches to the next model when the current model returns HTTP 429 (rate limit) or HTTP 503 (high demand). It tries models in this priority order:
 
-1. Gemini 4 Hydrogen (Thinking Low)
+1. Gemini Helium (Thinking Minimal)
 2. Gemini 3.5 Flash-Lite (Thinking Minimal)
 3. Gemma 4 31B (Thinking Minimal)
 
